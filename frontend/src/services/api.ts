@@ -1,8 +1,10 @@
 import { demoItems, demoSecrets, demoTables } from "@/data/demo";
-import { images } from "@/data/assets";
 import { isPublic, normalize, type Item, type Match, type RecordData } from "@/data/types";
 
-export const API_URL = import.meta.env["VITE_API_URL"] || "http://127.0.0.1:8000";
+// Aponta para a variável da Vercel; se não houver, usa o Render oficial em vez de 127.0.0.1
+export const API_URL =
+  (import.meta.env["VITE_API_URL"] || "https://ufscachados-api.onrender.com").replace(/\/$/, "");
+
 export type Connection = "conectando" | "online" | "demo";
 
 let connection: Connection = "conectando";
@@ -87,32 +89,9 @@ export function retryConnection() {
   setConnection("conectando");
 }
 
-function imageFor(text: string) {
-  const n = normalize(text);
-  const key = n.includes("carteira")
-    ? "carteira"
-    : n.includes("carregador")
-      ? "carregador"
-      : n.includes("fone")
-        ? "fone"
-        : n.includes("mochila")
-          ? "mochila"
-          : n.includes("chave presencial")
-            ? "chave-carro"
-            : n.includes("chave")
-              ? "chaves"
-              : n.includes("copo")
-                ? "copo"
-                : n.includes("garrafa")
-                  ? "garrafa"
-                  : n.includes("caderno")
-                    ? "caderno"
-                    : n.includes("chuva")
-                      ? "guarda-chuva"
-                      : n.includes("estojo")
-                        ? "estojo"
-                        : "carteirinha";
-  return images[key] ?? "";
+// Retorna vazio quando não há foto real no banco para evitar enxurrada de 404 na Vercel
+function imageFor(_text: string): string {
+  return "";
 }
 
 export function itemRecord(i: Item): RecordData {

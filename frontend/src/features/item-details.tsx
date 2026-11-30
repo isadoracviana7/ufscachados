@@ -50,16 +50,25 @@ export function ItemDetails({ item, onClose }: { item: Item; onClose: () => void
         .catch((e) => setError(String(e)));
 
       void listResource("reivindicacoes")
-        .then((rows) => {
+        .then(async (rows) => {
           const matching = rows.filter(
             (r) => r["id_objeto"] === item.id && r["status"] === "EM_ANALISE",
           );
           setClaims(matching);
-          if (matching[0]) setClaimId(String(matching[0]["id_reivindicacao"]));
+          if (matching[0]) {
+            const idFirst = String(matching[0]["id_reivindicacao"]);
+            setClaimId(idFirst);
+            // Busca a comparação de segurança automaticamente para a primeira reivindicação
+            try {
+              const c = await conferClaim(Number(idFirst), activeOperatorId);
+              setComparison(c.comparacao_seguranca.justificativa_informada_pelo_usuario);
+            } catch {
+              // ignora erro silencioso de fetch prévio se houver
+            }
+          }
         })
         .catch((e) => setError(String(e)));
     } else {
-      // Garante que o estado fique limpo caso não seja operador
       setSecret("");
     }
   }, [role, item.id, currentUser?.id]);

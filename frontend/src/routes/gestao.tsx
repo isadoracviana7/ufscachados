@@ -472,6 +472,53 @@ function Admin() {
                       <option value="APROVADA">APROVADA</option>
                       <option value="REJEITADA">REJEITADA</option>
                     </select>
+                  ) : f.key === "tipo_transacao" && path === "auditoria" ? (
+                    <select
+                      name={f.key}
+                      defaultValue={String(edit[f.key] ?? "CADASTRO_INICIAL")}
+                      required={f.required && isNew}
+                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                      onChange={(e) => {
+                        setEdit({ ...edit, [f.key]: e.target.value });
+                      }}
+                    >
+                      <option value="CADASTRO_INICIAL">CADASTRO_INICIAL</option>
+                      <option value="BAIXA_DEVOLUCAO">BAIXA_DEVOLUCAO</option>
+                      <option value="REIVINDICACAO_REJEITADA">REIVINDICACAO_REJEITADA</option>
+                      <option value="ENCONTRADO_PLATAFORMA">ENCONTRADO_PLATAFORMA</option>
+                      <option value="ENCONTRADO_EXTERNO">ENCONTRADO_EXTERNO</option>
+                      <option value="CADASTRO_OBJETO">CADASTRO_OBJETO</option>
+                    </select>
+                  ) : f.key === "id_status" && path === "objetos" ? (
+                    <select
+                      name={f.key}
+                      defaultValue={String(edit[f.key] ?? "1")}
+                      required={f.required && isNew}
+                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                      onChange={(e) => {
+                        setEdit({ ...edit, [f.key]: Number(e.target.value) });
+                      }}
+                    >
+                      <option value="1">1 - Achado / Aguardando Retirada</option>
+                      <option value="2">2 - Alerta de Item Perdido</option>
+                      <option value="3">3 - Devolvido ao Dono</option>
+                      <option value="4">4 - Encaminhado para Doação</option>
+                    </select>
+                  ) : f.key === "id_local" && path === "objetos" ? (
+                    <select
+                      name={f.key}
+                      defaultValue={String(edit[f.key] ?? "1")}
+                      required={f.required && isNew}
+                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                      onChange={(e) => {
+                        setEdit({ ...edit, [f.key]: Number(e.target.value) });
+                      }}
+                    >
+                      <option value="1">1 - Biblioteca Central (Bloco A)</option>
+                      <option value="2">2 - Cantina / Área de Convivência (Bloco B)</option>
+                      <option value="3">3 - Secretaria Acadêmica (Bloco C)</option>
+                      <option value="4">4 - Auditório Principal (Bloco D)</option>
+                    </select>
                   ) : (
                     <input
                       name={f.key}

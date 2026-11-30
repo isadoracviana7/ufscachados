@@ -393,58 +393,58 @@ function Reports() {
           </div>
         </section>
       </div>
-        {connection === "online" && (
-     <section className="mt-10 border-t border-border pt-7">
-       <h2 className="text-sm font-semibold mb-4">
-         Gráficos originais da API · todos os períodos
-       </h2>
-       <div className="flex gap-3 flex-wrap">
-         {[
-           { slug: "consulta-1-blocos", label: "Por bloco" },
-           { slug: "consulta-2-categorias-status", label: "Categoria × status" },
-           { slug: "consulta-3-reivindicacoes", label: "Reivindicações" },
-         ].map(({ slug, label }) => (
-           <Button
-             key={slug}
-             variant="outline"
-             disabled={loadingChart}
-             onClick={() => void openApiChart(slug, label)}
-           >
-             {label}
-             <ArrowUpRight />
-           </Button>
-         ))}
-       </div>
-       <p className="modal-subtitle mt-3">
-         Os gráficos originais não recebem filtros de data do servidor.
-       </p>
+      {connection === "online" && (
+        <section className="mt-10 border-t border-border pt-7">
+          <h2 className="text-sm font-semibold mb-4">
+            Gráficos originais da API · todos os períodos
+          </h2>
+          <div className="flex gap-3 flex-wrap">
+            {[
+              { slug: "objetos-por-bloco", label: "Por bloco" },
+              { slug: "itens-por-categoria-status", label: "Categoria × status" },
+              { slug: "reivindicacoes-por-status-categoria", label: "Reivindicações" },
+            ].map(({ slug, label }) => (
+              <Button
+                key={slug}
+                variant="outline"
+                disabled={loadingChart}
+                onClick={() => void openApiChart(slug, label)}
+              >
+                {label}
+                <ArrowUpRight />
+              </Button>
+            ))}
+          </div>
+          <p className="modal-subtitle mt-3">
+            Os gráficos originais não recebem filtros de data do servidor.
+          </p>
 
-       {apiChart && (
-         <div className="mt-6 rounded-xl border border-border bg-card p-4">
-           <div className="flex items-center justify-between mb-3">
-             <span className="text-sm font-semibold">
-               Gráfico original (Matplotlib): {apiChart.title}
-             </span>
-             <div className="flex gap-2">
-               <Button variant="outline" size="sm" asChild>
-                 <a href={apiChart.url} download={`grafico-${apiChart.title}.png`}>
-                   <Download size={14} /> Baixar PNG
-                 </a>
-               </Button>
-               <Button variant="ghost" size="sm" onClick={() => setApiChart(null)}>
-                 Fechar
-               </Button>
-             </div>
-           </div>
-           <img
-             src={apiChart.url}
-             alt={apiChart.title}
-             className="w-full max-w-3xl rounded-lg border border-border bg-white mx-auto"
-           />
-         </div>
-       )}
-     </section>
-    )}
-  </main>
+          {apiChart && (
+            <div className="mt-6 rounded-xl border border-border bg-card p-4">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-sm font-semibold">
+                  Gráfico original (Matplotlib): {apiChart.title}
+                </span>
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm" asChild>
+                    <a href={apiChart.url} download={`grafico-${apiChart.title}.png`}>
+                      <Download size={14} /> Baixar PNG
+                    </a>
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={() => setApiChart(null)}>
+                    Fechar
+                  </Button>
+                </div>
+              </div>
+              <img
+                src={apiChart.url}
+                alt={apiChart.title}
+                className="w-full max-w-3xl rounded-lg border border-border bg-white mx-auto"
+              />
+            </div>
+          )}
+        </section>
+      )}
+    </main>
   );
 }
