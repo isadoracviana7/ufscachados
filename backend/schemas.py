@@ -6,7 +6,8 @@
 #Facilita o uso da da API do Gemini/LLM ao forcar o modelo a devolver dados extamente nos campos definidos,
 #prontos para serem salvos ou pesquoisados no banco sem precisar limpar o texto livre
 
-
+from enum import Enum
+from models import StatusReivindicacao                          # Importa o Enum unificado
 from datetime import date, datetime                             # Traz os tipos reais de data, data hora do Python e bloqueia valores impossiveis
 from typing import Optional, List                               # Indicacao de campo nao obrigatorio,  e campos com lista de elementops de determinado tipo
 from pydantic import BaseModel, EmailStr, Field, ConfigDict     # Importa a classe mae de todos os schemas, formato especial do email, field permite adicionar regras de tamanho e configDict é o dicionario de configuracoes internas do Pydantic v2
@@ -206,15 +207,15 @@ class NotificacaoResponse(NotificacaoCreate):
 
 
 class ReivindicacaoCreate(BaseModel):                  
-    id_reivindicacao: int = Field(..., gt=0, examples=[100], description="Use ID >= 100 para não colidir com a carga inicial (1 a 5)")
+    id_reivindicacao: int = Field(..., gt=0, examples=[100], description="Use ID >= 100 para não colidir com a carga inicial")
     data_hora: datetime
     justificativa_segredo: str = Field(..., min_length=5)
-    status: str = Field(default="EM_ANALISE", max_length=30)
+    status: StatusReivindicacao = Field(default=StatusReivindicacao.EM_ANALISE)
     id_usuario: int = Field(..., gt=0)
     id_objeto: int = Field(..., gt=0)
 
 class ReivindicacaoUpdate(BaseModel):
-    status: str = Field(..., max_length=30)
+    status: StatusReivindicacao
 
 class ReivindicacaoResponse(ReivindicacaoCreate):
     model_config = ConfigDict(from_attributes=True)
