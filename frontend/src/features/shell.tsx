@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import {
   MapPin,
@@ -29,7 +29,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const { role, setRole, currentUser, connection } = useApp();
   const { pathname } = useLocation();
   const [menu, setMenu] = useState(false);
-  const [notifications, setNotifications] = useState<string[] | null>(null);
+  const [notifications, setNotifications] = useState<string[]>([]);
+  const [openNotifications, setOpenNotifications] = useState(false);
 
   const changeRole = (r: Role) => {
     setRole(r);
@@ -41,6 +42,36 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const shortName = displayName.trim().split(/\s+/)[0] ?? displayName;
   const initials = getInitials(displayName);
   const activeUserId = currentUser?.id ?? (role === "operador" ? 2 : 1);
+
+  useEffect(() => {
+    if (role === "visitante") {
+      setNotifications([]);
+      return;
+    }
+
+    let isMounted = true;
+
+    const fetchNotifications = async () => {
+      try {
+        const rows = await listResource("notificacoes");
+        if (!isMounted) return;
+        const userNotifs = rows
+          .filter((r) => Number(r["id_usuario"]) === activeUserId)
+          .map((r) => String(r["mensagem"]));
+        setNotifications(userNotifs);
+      } catch {
+        // Ignora falha silenciosamente para não interromper a navegação
+      }
+    };
+
+    fetchNotifications();
+    const interval = setInterval(fetchNotifications, 30000);
+
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
+  }, [role, activeUserId]);
 
   return (
     <>
@@ -91,17 +122,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 variant="ghost"
                 size="icon"
                 aria-label="Notificações"
-                className="hidden md:inline-flex"
-                onClick={async () => {
-                  const rows = await listResource("notificacoes");
-                  setNotifications(
-                    rows
-                      .filter((r) => Number(r["id_usuario"]) === activeUserId)
-                      .map((r) => String(r["mensagem"])),
-                  );
-                }}
+                className="relative inline-flex"
+                onClick={() => setOpenNotifications(true)}
               >
                 <Bell />
+                {notifications.length > 0 && (
+                  <span
+                    className="absolute top-1.5 right-1.5 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-background"
+                    aria-hidden="true"
+                  />
+                )}
               </Button>
             )}
             <div className="relative">
@@ -232,11 +262,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
-      <Dialog open={notifications !== null} onOpenChange={() => setNotifications(null)}>
+      <Dialog open={openNotifications} onOpenChange={setOpenNotifications}>
         <DialogContent className="modal-content">
           <DialogTitle>Notificações</DialogTitle>
           <DialogDescription>Atualizações das suas solicitações.</DialogDescription>
-          {notifications?.length ? (
+          {notifications.length > 0 ? (
             notifications.map((n, i) => (
               <div className="notice" key={i}>
                 <Bell />
