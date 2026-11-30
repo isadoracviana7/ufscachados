@@ -47,7 +47,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <header className="top-header">
         <div className="page-width">
           <Link to="/" className="brand" aria-label="UFSCAchados, início">
-            <img src={logo} alt="" />
+            <img src={logo} alt="Logo UFSC" className="h-11 w-auto object-contain" />
             <div>
               <div className="brand-name">
                 UFSC<span className="font-normal">achados</span>
